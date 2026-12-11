@@ -1,18 +1,18 @@
 /* Layout: dark-first editorial page. A live network graph sits behind the hero, cards react to the pointer,
    monospace carries every technical label. Colors come only from the tokens below. */
 :root {
-  --bg: #070B10;
-  --bg-2: #0B1118;
-  --surface: #0E151E;
-  --surface-2: #131C27;
-  --code-bg: #0A1017;
-  --fg: #EAF1F7;
-  --muted: #97A5B6;
-  --line: #1E2B3A;
-  --line-strong: #2C3E52;
-  --accent: #43E0C8;
-  --accent-2: #FF8566;
-  --accent-ink: #04120F;
+  --bg: #060B18;
+  --bg-2: #0A1224;
+  --surface: #0D1730;
+  --surface-2: #111D3A;
+  --code-bg: #091126;
+  --fg: #EAF0FF;
+  --muted: #9AA9C7;
+  --line: #1B2A4A;
+  --line-strong: #2B4070;
+  --accent: #5B8CFF;
+  --accent-2: #38D4F5;
+  --accent-ink: #04102A;
   --ok: #4ADE9A;
   --warn: #F2B84B;
   --err: #FF8A7A;
@@ -27,20 +27,20 @@
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #F5F8FA; --bg-2: #EBF0F4; --surface: #FFFFFF; --surface-2: #FBFCFD; --code-bg: #F0F4F7;
-    --fg: #0A141F; --muted: #465669; --line: #D6DEE6; --line-strong: #BAC7D3;
-    --accent: #00796A; --accent-2: #C93F1C; --accent-ink: #FFFFFF;
+    --bg: #F3F7FF; --bg-2: #E8EFFC; --surface: #FFFFFF; --surface-2: #FAFCFF; --code-bg: #EDF2FC;
+    --fg: #0A1633; --muted: #475678; --line: #D3DDF0; --line-strong: #B5C5E3;
+    --accent: #1F4FD8; --accent-2: #0A7FA6; --accent-ink: #FFFFFF;
     --ok: #0F7B4A; --warn: #8A5A00; --err: #B3261E;
-    --shadow: 0 22px 50px -20px rgba(10, 20, 31, .28);
+    --shadow: 0 22px 50px -20px rgba(10, 22, 51, .28);
     color-scheme: light;
   }
 }
 :root[data-theme="light"] {
-  --bg: #F5F8FA; --bg-2: #EBF0F4; --surface: #FFFFFF; --surface-2: #FBFCFD; --code-bg: #F0F4F7;
-  --fg: #0A141F; --muted: #465669; --line: #D6DEE6; --line-strong: #BAC7D3;
-  --accent: #00796A; --accent-2: #C93F1C; --accent-ink: #FFFFFF;
+  --bg: #F3F7FF; --bg-2: #E8EFFC; --surface: #FFFFFF; --surface-2: #FAFCFF; --code-bg: #EDF2FC;
+  --fg: #0A1633; --muted: #475678; --line: #D3DDF0; --line-strong: #B5C5E3;
+  --accent: #1F4FD8; --accent-2: #0A7FA6; --accent-ink: #FFFFFF;
   --ok: #0F7B4A; --warn: #8A5A00; --err: #B3261E;
-  --shadow: 0 22px 50px -20px rgba(10, 20, 31, .28);
+  --shadow: 0 22px 50px -20px rgba(10, 22, 51, .28);
   color-scheme: light;
 }
 

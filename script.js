@@ -140,7 +140,7 @@
     var cv = $('#net'), hero = $('.hero');
     if (!cv || !cv.getContext) return;
     var ctx = cv.getContext('2d'), w = 0, h = 0, nodes = [], mouse = { x: -9999, y: -9999 };
-    var col = { a: '#43E0C8', b: '#FF8566' }, raf = 0, visible = true;
+    var col = { a: '#5B8CFF', b: '#38D4F5' }, raf = 0, visible = true;
     function colors() {
       var cs = getComputedStyle(root);
       col.a = cs.getPropertyValue('--accent').trim() || col.a;
