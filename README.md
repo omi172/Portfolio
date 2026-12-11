@@ -8,7 +8,7 @@ A single-page developer portfolio: hero, featured projects, stack and experience
 amit-roy-portfolio/
 ├── index.html    page markup (semantic sections: hero, projects, stack, contact)
 ├── styles.css    design tokens (light and dark), layout, components
-├── script.js     theme toggle, copy-to-clipboard, scroll reveal, nav highlight, form validation
+├── script.js     theme toggle, hero network graph, spotlight and tilt on cards, copy-to-clipboard, scroll reveal, nav highlight, form validation
 ├── assets/       put images, a resume PDF, favicon here
 └── README.md
 ```

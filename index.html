@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Amit Roy | Backend &amp; Full-Stack Engineer</title>
   <meta name="description" content="Portfolio of Amit Roy, a backend and full-stack software engineer building REST APIs and Spring Boot web apps in Java.">
-  <meta name="theme-color" content="#FAFAFB">
+  <meta name="theme-color" content="#070B10">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,28 +16,30 @@
 
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Amit Roy, back to top">amit<span>.</span>roy</a>
+    <a class="brand" href="#top" aria-label="Amit Roy, back to top"><span class="logo" aria-hidden="true">AR</span><span class="brand-name">amit.roy</span></a>
     <nav class="main" aria-label="Primary">
       <a href="#projects">Projects</a>
       <a href="#stack">Stack &amp; Experience</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
     </button>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Backend &amp; Full-Stack Software Engineer</p>
-        <h1 id="hero-title">I build <em>APIs</em> that hold up in production.</h1>
-        <p class="lede">Scalable REST APIs, reliable systems and end-to-end web apps in Java and Spring Boot. I started in production engineering at Amazon, where I wrote and deployed AWS CDK code, and I test what I ship.</p>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Backend &amp; Full-Stack Software Engineer</p>
+        <h1 id="hero-title"><span class="h1-line">I build</span><span class="h1-line"><span class="swap" id="swap" data-words="APIs|backends|web apps">APIs</span></span><span class="h1-line">that hold up in production.</span></h1>
+        <p class="lede">Scalable REST APIs, reliable systems and end-to-end web apps in <strong>Java and Spring Boot</strong>. Previously at Amazon, writing production AWS CDK code. I build and test full-stack apps like the ones below.</p>
         <div class="cta-row">
-          <a class="btn primary" href="#projects">View Projects <span aria-hidden="true">→</span></a>
+          <a class="btn primary" href="#projects">View Projects <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn" href="#contact">Contact / Resume</a>
         </div>
         <div class="social" aria-label="Profiles">
@@ -46,107 +48,113 @@
           <a href="https://leetcode.com/u/amitroy95" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
         </div>
       </div>
-      <div class="codecard reveal" aria-label="Profile summary in code form">
-        <div class="top"><span class="dot" aria-hidden="true"></span> engineer.java</div>
-<pre><span class="k">record</span> Engineer(
-  String role,
-  List&lt;String&gt; stack,
-  String production,
-  String tests,
-  <span class="k">int</span> leetcodeBestRank
-) {}
 
-<span class="k">var</span> amit = <span class="k">new</span> Engineer(
-  <span class="s">"Backend / Full-Stack"</span>,
-  List.of(<span class="s">"Java 17+"</span>, <span class="s">"Spring Boot"</span>,
-          <span class="s">"MongoDB"</span>, <span class="s">"AWS CDK"</span>),
-  <span class="s">"Amazon, Support Engineer II"</span>,
-  <span class="s">"40+ on Hotel Booking System"</span>,
-  <span class="n">1314</span>  <span class="c">// Weekly Contest 530</span>
-);</pre>
+      <div class="term reveal" role="img" aria-label="Code-style profile card: Amit Roy, backend and full-stack engineer working with Java, Spring Boot, MongoDB and AWS CDK, previously at Amazon, with four live projects.">
+        <div class="term-top"><i></i><i></i><i></i><span>GET /engineer</span></div>
+        <pre aria-hidden="true"><span class="ln c" style="--i:0">// 200 OK · application/json</span><span class="ln" style="--i:1">{</span><span class="ln" style="--i:2">  <span class="k">"name"</span>: <span class="s">"Amit Roy"</span>,</span><span class="ln" style="--i:3">  <span class="k">"role"</span>: <span class="s">"Backend &amp; Full-Stack Engineer"</span>,</span><span class="ln" style="--i:4">  <span class="k">"stack"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>, <span class="s">"MongoDB"</span>, <span class="s">"AWS CDK"</span>],</span><span class="ln" style="--i:5">  <span class="k">"previously"</span>: <span class="s">"Amazon, Support Engineer II"</span>,</span><span class="ln" style="--i:6">  <span class="k">"projects_live"</span>: <span class="n">4</span>,</span><span class="ln" style="--i:7">  <span class="k">"tests"</span>: <span class="s">"40+ on Hotel Booking System"</span>,</span><span class="ln" style="--i:8">  <span class="k">"status"</span>: <span class="s">"<span id="status">shipping</span>"</span></span><span class="ln" style="--i:9">}</span><span class="ln" style="--i:10"><span class="c">$</span> <span class="caret"></span></span></pre>
       </div>
     </div>
   </section>
+
+  <!-- TECH MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <ul><li>Java 17+</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>OAuth2</li><li>REST APIs</li><li>MongoDB</li><li>PostgreSQL</li><li>AWS CDK</li><li>Lambda</li><li>S3</li><li>Docker</li><li>JUnit 5</li><li>Mockito</li><li>Thymeleaf</li><li>Tailwind CSS</li><li>Maven</li><li>Git</li></ul>
+      <ul><li>Java 17+</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>OAuth2</li><li>REST APIs</li><li>MongoDB</li><li>PostgreSQL</li><li>AWS CDK</li><li>Lambda</li><li>S3</li><li>Docker</li><li>JUnit 5</li><li>Mockito</li><li>Thymeleaf</li><li>Tailwind CSS</li><li>Maven</li><li>Git</li></ul>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-wrap">
+    <div class="wrap">
+      <dl class="stats reveal">
+        <div class="stat"><dt class="sr">Live projects</dt><dd class="num"><span data-count="4">4</span></dd><dd class="cap">live projects with real user roles</dd></div>
+        <div class="stat"><dt class="sr">Tests</dt><dd class="num"><span data-count="40">40</span><span class="suf">+</span></dd><dd class="cap">unit and controller tests in Hotel Booking System</dd></div>
+        <div class="stat"><dt class="sr">Time at Amazon</dt><dd class="num"><span data-count="17">17</span><span class="suf"> mo</span></dd><dd class="cap">as Support Engineer II, Nov 2021 to Apr 2023</dd></div>
+        <div class="stat"><dt class="sr">Best LeetCode rank</dt><dd class="num"><span class="pre">#</span><span data-count="1314">1314</span></dd><dd class="cap">global rank, Weekly Contest 530, 30,000+ participants</dd></div>
+      </dl>
+    </div>
+  </div>
 
   <!-- PROJECTS -->
   <section class="block" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="label">Featured projects</span>
-        <h2 id="projects-title">Four full-stack apps with real user accounts.</h2>
-        <p>The first three run on Spring Boot and MongoDB with JWT authentication and separate roles. FindIt is a community app with accounts, chat and photo reports.</p>
+        <span class="label">featured projects</span>
+        <h2 id="projects-title">Four apps, built end to end and live today.</h2>
+        <p>Three run on Spring Boot and MongoDB with JWT authentication and separate roles. FindIt is a community app with accounts, chat and photo reports.</p>
       </div>
 
       <div class="grid">
         <article class="card reveal">
-          <h3>Hotel Booking System</h3>
-          <dl class="kv">
-            <div><dt>Problem</dt><dd>A room can only be booked by one guest at a time, and admins and guests need different powers.</dd></div>
-            <div><dt>Solution</dt><dd>Room search, booking and a simulated payment flow, with separate Admin and User access.</dd></div>
-            <div><dt>Highlight</dt><dd>Overlapping bookings for the same room are rejected. Stateless JWT auth with HttpOnly cookies and a custom filter chain, covered by 40+ unit and controller tests.</dd></div>
-          </dl>
-          <div class="metric"><b>40+</b> unit &amp; controller tests</div>
-          <ul class="badges" aria-label="Tech stack">
-            <li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MongoDB</li><li>Thymeleaf</li><li>Docker</li><li>Mockito</li>
-          </ul>
+          <div class="card-bar"><span class="kind">booking engine</span><span class="chip warn"><span class="dot" aria-hidden="true"></span>Live · first load may take ~1 min</span></div>
+          <div class="card-body">
+            <h3>Hotel Booking System</h3>
+            <dl class="kv">
+              <div><dt>Problem</dt><dd>A room can only be booked by one guest at a time, and admins and guests need different powers.</dd></div>
+              <div><dt>Solution</dt><dd>Room search, booking and a simulated payment flow, with separate Admin and User access.</dd></div>
+              <div><dt>Highlight</dt><dd>Overlapping bookings for the same room are rejected. Stateless JWT auth with HttpOnly cookies and a custom filter chain, covered by 40+ unit and controller tests.</dd></div>
+            </dl>
+            <div class="metric"><b>40+</b> unit &amp; controller tests</div>
+            <ul class="badges" aria-label="Tech stack"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MongoDB</li><li>Thymeleaf</li><li>Docker</li><li>Mockito</li></ul>
+          </div>
           <div class="actions">
-            <a class="btn small primary" href="https://hotelbookingsystem-0ax8.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
-            <span class="status"><span class="dot" aria-hidden="true"></span>Free-tier host: first load may take about a minute</span>
+            <a class="btn small primary" href="https://hotelbookingsystem-0ax8.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <h3>JobConnect</h3>
-          <dl class="kv">
-            <div><dt>Problem</dt><dd>Recruiters and job seekers need different views, and recruiters need candidates to hear about new roles quickly.</dd></div>
-            <div><dt>Solution</dt><dd>A job application platform with separate recruiter and job-seeker access, REST APIs and JWT authentication filters.</dd></div>
-            <div><dt>Highlight</dt><dd>Twilio sends an automated SMS notification when a recruiter posts a job.</dd></div>
-          </dl>
-          <div class="metric"><b>SMS</b> alert on every new job post</div>
-          <ul class="badges" aria-label="Tech stack">
-            <li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MongoDB</li><li>Thymeleaf</li><li>Tailwind</li><li>Twilio</li>
-          </ul>
+          <div class="card-bar"><span class="kind">job portal</span><span class="chip warn"><span class="dot" aria-hidden="true"></span>Live · first load may take ~1 min</span></div>
+          <div class="card-body">
+            <h3>JobConnect</h3>
+            <dl class="kv">
+              <div><dt>Problem</dt><dd>Recruiters and job seekers need different views, and recruiters need candidates to hear about new roles quickly.</dd></div>
+              <div><dt>Solution</dt><dd>A job application platform with separate recruiter and job-seeker access, REST APIs and JWT authentication filters.</dd></div>
+              <div><dt>Highlight</dt><dd>Twilio sends an automated SMS notification when a recruiter posts a job.</dd></div>
+            </dl>
+            <div class="metric"><b>SMS</b> alert on every new job post</div>
+            <ul class="badges" aria-label="Tech stack"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MongoDB</li><li>Thymeleaf</li><li>Tailwind</li><li>Twilio</li></ul>
+          </div>
           <div class="actions">
-            <a class="btn small primary" href="https://jobconnect-1-dndi.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
-            <span class="status"><span class="dot" aria-hidden="true"></span>Free-tier host: first load may take about a minute</span>
+            <a class="btn small primary" href="https://jobconnect-1-dndi.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <h3>Online Quiz System</h3>
-          <dl class="kv">
-            <div><dt>Problem</dt><dd>Timed quizzes need fair, automatic grading, and participants should never see each other's scores.</dd></div>
-            <div><dt>Solution</dt><dd>Quizzes are submitted and graded automatically when time runs out, and scores are stored per participant.</dd></div>
-            <div><dt>Highlight</dt><dd>Admins can see all scores while participants see only their own, enforced with JWT-based roles and tested with JUnit and Mockito.</dd></div>
-          </dl>
-          <div class="metric"><b>0:00</b> auto-submit and grade</div>
-          <ul class="badges" aria-label="Tech stack">
-            <li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MongoDB</li><li>Thymeleaf</li><li>Tailwind</li><li>Mockito</li>
-          </ul>
+          <div class="card-bar"><span class="kind">quiz platform</span><span class="chip warn"><span class="dot" aria-hidden="true"></span>Live · first load may take ~1 min</span></div>
+          <div class="card-body">
+            <h3>Online Quiz System</h3>
+            <dl class="kv">
+              <div><dt>Problem</dt><dd>Timed quizzes need fair, automatic grading, and participants should never see each other's scores.</dd></div>
+              <div><dt>Solution</dt><dd>Quizzes are submitted and graded automatically when time runs out, and scores are stored per participant.</dd></div>
+              <div><dt>Highlight</dt><dd>Admins can see all scores while participants see only their own, enforced with JWT-based roles and tested with JUnit and Mockito.</dd></div>
+            </dl>
+            <div class="metric"><b>0:00</b> auto-submit and grade</div>
+            <ul class="badges" aria-label="Tech stack"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MongoDB</li><li>Thymeleaf</li><li>Tailwind</li><li>Mockito</li></ul>
+          </div>
           <div class="actions">
-            <a class="btn small primary" href="https://quizgame-2-hmxu.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
-            <span class="status"><span class="dot" aria-hidden="true"></span>Free-tier host: first load may take about a minute</span>
+            <a class="btn small primary" href="https://quizgame-2-hmxu.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </article>
 
         <article class="card reveal">
-          <h3>FindIt</h3>
-          <dl class="kv">
-            <div><dt>Problem</dt><dd>Lost belongings rarely reach their owners because people who lose and people who find items have no shared place to connect.</dd></div>
-            <div><dt>Solution</dt><dd>A community lost-and-found platform. Users sign in, report a lost or found item with category, location, date and a photo, then browse reports and chat with the reporter.</dd></div>
-            <div><dt>Highlight</dt><dd>Reports can be filtered by status and category, sorted, tracked under My Items and My Reports, and marked resolved once the item is returned.</dd></div>
-          </dl>
-          <div class="metric"><b>7</b> item categories, lost and found views</div>
-          <ul class="badges" aria-label="Features">
-            <li>User accounts</li><li>Photo upload</li><li>In-app chat</li><li>Filter &amp; sort</li><li>Resolve flow</li><li>Netlify</li>
-          </ul>
+          <div class="card-bar"><span class="kind">lost &amp; found</span><span class="chip ok"><span class="dot" aria-hidden="true"></span>Live · Netlify</span></div>
+          <div class="card-body">
+            <h3>FindIt</h3>
+            <dl class="kv">
+              <div><dt>Problem</dt><dd>Lost belongings rarely reach their owners because people who lose and people who find items have no shared place to connect.</dd></div>
+              <div><dt>Solution</dt><dd>A community lost-and-found platform. Users sign in, report a lost or found item with category, location, date and a photo, then browse reports and chat with the reporter.</dd></div>
+              <div><dt>Highlight</dt><dd>Reports can be filtered by status and category, sorted, tracked under My Items and My Reports, and marked resolved once the item is returned.</dd></div>
+            </dl>
+            <div class="metric"><b>7</b> item categories, lost and found views</div>
+            <ul class="badges" aria-label="Features"><li>User accounts</li><li>Photo upload</li><li>In-app chat</li><li>Filter &amp; sort</li><li>Resolve flow</li><li>Netlify</li></ul>
+          </div>
           <div class="actions">
-            <a class="btn small primary" href="https://findandlost.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
-            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code ↗</a>
-            <span class="status live"><span class="dot" aria-hidden="true"></span>Live on Netlify, demo accounts on the sign-in page</span>
+            <a class="btn small primary" href="https://findandlost.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn small" href="https://github.com/omi172" target="_blank" rel="noopener noreferrer">Source Code <span class="arr" aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -154,87 +162,95 @@
   </section>
 
   <!-- STACK & EXPERIENCE -->
-  <section class="block" id="stack" aria-labelledby="stack-title">
+  <section class="block" id="stack" aria-labelledby="stack-title" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="label">Technical stack &amp; experience</span>
+        <span class="label">technical stack &amp; experience</span>
         <h2 id="stack-title">What I work with, and where I have worked.</h2>
       </div>
 
-      <div class="two">
+      <div class="bento">
+        <div class="tile wide reveal">
+          <span class="glyph" aria-hidden="true">{ }</span>
+          <h3>Backend &amp; APIs</h3>
+          <ul class="tags"><li>Java 17+</li><li>Spring Boot</li><li>Spring MVC</li><li>Spring Security</li><li>RESTful APIs</li><li>JWT</li><li>OAuth2</li><li>BCrypt</li><li>RBAC</li><li>CORS</li><li>Input validation</li><li>Exception handling</li><li>MVC &amp; layered architecture</li><li>DTO &amp; Builder patterns</li></ul>
+        </div>
+        <div class="tile reveal">
+          <span class="glyph" aria-hidden="true">&lt;/&gt;</span>
+          <h3>Frontend &amp; UI</h3>
+          <ul class="tags"><li>JavaScript</li><li>Thymeleaf</li><li>Tailwind CSS</li><li>React (beginner)</li></ul>
+        </div>
+        <div class="tile reveal">
+          <span class="glyph" aria-hidden="true">db</span>
+          <h3>Databases</h3>
+          <ul class="tags"><li>MongoDB</li><li>PostgreSQL</li><li>Spring Data JPA</li></ul>
+        </div>
+        <div class="tile reveal">
+          <span class="glyph" aria-hidden="true">~/</span>
+          <h3>Cloud &amp; DevOps</h3>
+          <ul class="tags"><li>AWS CDK</li><li>Lambda</li><li>S3</li><li>Docker</li><li>Git &amp; GitHub</li><li>Maven</li><li>Bash</li><li>Postman</li><li>Insomnia</li></ul>
+        </div>
+        <div class="tile reveal">
+          <span class="glyph" aria-hidden="true">✓</span>
+          <h3>Testing</h3>
+          <ul class="tags"><li>JUnit 5</li><li>Mockito</li><li>MockMvc</li><li>Spring Boot Test</li><li>Integration testing</li></ul>
+        </div>
+      </div>
+      <p class="soft reveal"><span>→</span> Problem solving · Collaboration · Communication · Customer obsession</p>
+
+      <div class="split" id="experience">
         <div class="reveal">
-          <h3 class="sub">Capabilities</h3>
-          <div class="skill-group"><h3>Backend &amp; APIs</h3>
-            <ul class="badges"><li>Java 17+</li><li>Spring Boot</li><li>Spring MVC</li><li>Spring Security</li><li>RESTful APIs</li><li>JWT</li><li>OAuth2</li><li>BCrypt</li><li>RBAC</li></ul></div>
-          <div class="skill-group"><h3>Frontend &amp; UI</h3>
-            <ul class="badges"><li>Thymeleaf</li><li>Tailwind CSS</li><li>JavaScript</li><li>React (beginner)</li></ul></div>
-          <div class="skill-group"><h3>Databases</h3>
-            <ul class="badges"><li>MongoDB</li><li>PostgreSQL</li><li>Spring Data JPA</li></ul></div>
-          <div class="skill-group"><h3>Cloud &amp; DevOps</h3>
-            <ul class="badges"><li>AWS CDK</li><li>Lambda</li><li>S3</li><li>Docker</li><li>Git &amp; GitHub</li><li>Maven</li><li>Bash</li></ul></div>
-          <div class="skill-group"><h3>Testing</h3>
-            <ul class="badges"><li>JUnit 5</li><li>Mockito</li><li>MockMvc</li><li>Spring Boot Test</li><li>Integration testing</li></ul></div>
+          <h3 class="sub">Experience &amp; education</h3>
+          <ol class="timeline" id="timeline">
+            <li>
+              <div class="t-card">
+                <span class="when">Nov 2021 – Apr 2023 · Chennai, India</span>
+                <h3>Support Engineer II</h3>
+                <p class="org">Amazon</p>
+                <ul>
+                  <li>Wrote production code for an AWS CDK architecture, working with product owners to clarify how the system should behave.</li>
+                  <li>Resolved a recurring production deployment failure, and it stopped recurring.</li>
+                  <li>Developed, tested and deployed secure application code.</li>
+                  <li>Reviewed peer code and kept technical documentation current.</li>
+                  <li>Worked with globally distributed teams and domain experts to clear an inter-team dependency that was blocking development.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <div class="t-card">
+                <span class="when">Jun 2015 – May 2019 · Bhubaneswar, India</span>
+                <h3>B.Tech, Information Technology</h3>
+                <p class="org">Kalinga Institute of Industrial Technology (KIIT)</p>
+              </div>
+            </li>
+          </ol>
         </div>
 
         <div class="reveal">
-          <h3 class="sub">Experience</h3>
-          <ol class="timeline">
-            <li>
-              <span class="when">Nov 2021 – Apr 2023 · Chennai, India</span>
-              <h3>Support Engineer II</h3>
-              <p class="org">Amazon</p>
-              <ul>
-                <li>Wrote production code for an AWS CDK architecture, working with product owners to clarify how the system should behave.</li>
-                <li>Resolved a recurring production deployment failure, and it stopped recurring.</li>
-                <li>Developed, tested and deployed secure application code.</li>
-                <li>Reviewed peer code and kept technical documentation current.</li>
-                <li>Worked with globally distributed teams and domain experts to clear an inter-team dependency that was blocking development.</li>
-              </ul>
-            </li>
-            <li>
-              <span class="when">Jun 2015 – May 2019 · Bhubaneswar, India</span>
-              <h3>B.Tech, Information Technology</h3>
-              <p class="org">Kalinga Institute of Industrial Technology (KIIT)</p>
-            </li>
-            <li>
-              <span class="when">Jun 2013 – May 2014 · Bokaro Steel City, India</span>
-              <h3>XII</h3>
-              <p class="org">Holy Cross School</p>
-            </li>
-            <li>
-              <span class="when">April 2010 – May 2011 · Bokaro Steel City, India</span>
-              <h3>X</h3>
-              <p class="org">Holy Cross School</p>
-            </li>
-          </ol>
-
-          <div class="certs">
-            <h3 class="sub">Certifications &amp; achievements</h3>
-            <ul class="cert-list">
-              <li><span>Forage AWS APAC Solutions Architecture Virtual Program</span><time datetime="2025-02">Feb 2025</time></li>
-              <li><span>HackerRank Software Engineering Certificate</span><time datetime="2024-10">Oct 2024</time></li>
-              <li><span>HackerRank Problem Solving (Basic &amp; Intermediate)</span><time datetime="2023-10">Oct 2023</time></li>
-              <li><span>LeetCode global rank 2296 and 1314 in Weekly Contests 447 and 530, among 30,000+ participants</span><span class="mono" style="font-size:12px;color:var(--muted)">Top ranks</span></li>
-            </ul>
-          </div>
+          <h3 class="sub">Certifications &amp; achievements</h3>
+          <ul class="certs">
+            <li class="cert feature"><span>Global rank 2296 and 1314 in LeetCode Weekly Contests 447 and 530, among 30,000+ participants. <a href="https://leetcode.com/u/amitroy95" target="_blank" rel="noopener noreferrer">Profile ↗</a></span><span class="tag">Top ranks</span></li>
+            <li class="cert"><span>Forage AWS APAC Solutions Architecture Virtual Program</span><time datetime="2025-02">Feb 2025</time></li>
+            <li class="cert"><span>HackerRank Software Engineering Certificate</span><time datetime="2024-10">Oct 2024</time></li>
+            <li class="cert"><span>HackerRank Problem Solving (Basic &amp; Intermediate)</span><time datetime="2023-10">Oct 2023</time></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="block" id="contact" aria-labelledby="contact-title" style="border-bottom:0">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="label">Contact</span>
-        <h2 id="contact-title">Let's talk about your backend.</h2>
-        <p>Write a message below or use the details on the left. A resume is available on request.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="direct reveal">
+  <section class="block contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="label">contact</span>
+          <h2 id="contact-title">Let's build something reliable.</h2>
+          <p>Write a message or use the details below. A resume is available on request.</p>
+        </div>
+        <div class="direct">
           <div class="row">
-            <div><span class="t">Email</span><span class="v" id="email-text">amitroy4556@gmail.com</span></div>
+            <div><span class="t">Email</span><span class="v">amitroy4556@gmail.com</span></div>
             <button class="btn small" type="button" data-copy="amitroy4556@gmail.com" data-label="Email">Copy</button>
           </div>
           <div class="row">
@@ -246,38 +262,38 @@
             <button class="btn small" type="button" data-copy="https://www.linkedin.com/in/amit-roy-55bb71439/" data-label="LinkedIn link">Copy</button>
           </div>
         </div>
+      </div>
 
-        <div class="reveal">
-          <form id="contact-form" novalidate aria-describedby="form-note">
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
-              <span class="err" id="name-err" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="email">Your email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
-              <span class="err" id="email-err" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" required aria-describedby="message-err"></textarea>
-              <span class="err" id="message-err" aria-live="polite"></span>
-            </div>
-            <div>
-              <button class="btn primary" type="submit">Prepare message</button>
-              <p class="hint" id="form-note" style="margin-top:10px">This page has no mail server. Submitting prepares your message to copy or open in your mail app.</p>
-            </div>
-          </form>
-          <div class="result" id="result" hidden tabindex="-1" role="status">
-            <h3>Message ready to send</h3>
-            <p class="hint">Nothing has been sent yet. Copy it, then email it to amitroy4556@gmail.com.</p>
-            <pre id="draft"></pre>
-            <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <button class="btn small primary" type="button" id="copy-draft">Copy message</button>
-              <a class="btn small" id="mailto" href="#">Open in mail app</a>
-              <button class="btn small" type="button" id="edit">Edit</button>
-            </div>
+      <div class="form-card reveal">
+        <form id="contact-form" novalidate aria-describedby="form-note">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+            <span class="err" id="name-err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+            <span class="err" id="email-err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required aria-describedby="message-err"></textarea>
+            <span class="err" id="message-err" aria-live="polite"></span>
+          </div>
+          <div>
+            <button class="btn primary" type="submit">Prepare message <span class="arr" aria-hidden="true">→</span></button>
+            <p class="hint" id="form-note" style="margin-top:12px">This page has no mail server. Submitting prepares your message to copy or open in your mail app.</p>
+          </div>
+        </form>
+        <div class="result" id="result" hidden tabindex="-1" role="status">
+          <h3>Message ready to send</h3>
+          <p class="hint">Nothing has been sent yet. Copy it, then email it to amitroy4556@gmail.com.</p>
+          <pre id="draft"></pre>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button class="btn small primary" type="button" id="copy-draft">Copy message</button>
+            <a class="btn small" id="mailto" href="#">Open in mail app</a>
+            <button class="btn small" type="button" id="edit">Edit</button>
           </div>
         </div>
       </div>
@@ -285,7 +301,7 @@
     <div class="wrap">
       <footer>
         <span>© 2026 Amit Roy</span>
-        <span>Java · Spring Boot · MongoDB</span>
+        <span>Plain HTML, CSS and JavaScript</span>
       </footer>
     </div>
   </section>
@@ -293,6 +309,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
